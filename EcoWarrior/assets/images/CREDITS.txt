@@ -1,0 +1,79 @@
+====================================================================
+KREDIT ASET VISUAL - ECO WARRIOR (TMD DPBO 2026)
+Programmer: Moch Fadillah Pratama (Ilmu Komputer UPI - C2)
+====================================================================
+
+Seluruh aset visual pada proyek Eco Warrior menggunakan gaya ilustrasi
+2D hand-drawn cel-shaded bertema Solarpunk Biopunk yang diselaraskan
+palet warna dan atmosfernya (hijau zamrud-lime cerah, aksen bioluminesen
+aqua-cyan, koral/emas bunga, dan kontras besi slate-tembaga):
+
+1. assets/images/backgrounds/
+   - menu_bg.png     : Latar Menu Utama bertema taman Solarpunk bercahaya
+                       (digenerate menggunakan AI Nano Banana & diselaraskan
+                       color grading agar harmonis dengan palet proyek).
+   - arena_bg.png    : Latar Arena Permainan Solarpunk vs Zona Industri
+                       (digenerate menggunakan AI Nano Banana & diselaraskan
+                       color grading).
+
+2. assets/images/plants/ (3 Spesies x 4 Arah Hadap + Fase Mekar / Bloom)
+   - dewpetal/{front,back,left,right,bloom}.png
+     Sprite turnaround 5 pose Dewpetal (digenerate menggunakan AI Nano Banana
+     & dipotong presisi ke PNG transparan).
+   - lumivine/{front,back,left,right,bloom}.png
+     Sprite 5 pose Lumivine berbasis ilustrasi cel-shaded AI Nano Banana
+     dengan penyesuaian arah, punggung daun, dan mahkota teratai mekar aqua.
+   - thornroot/{front,back,left,right,bloom}.png
+     Sprite 5 pose Thornroot berbasis ilustrasi cel-shaded AI Nano Banana
+     dengan kuncup koral, punggung duri kaktus, dan mahkota mekar koral-emas.
+
+3. assets/images/enemies/
+   - destroyer/{front,back,left,right}.png
+     Sprite 4 arah robot Destroyer berbasis ilustrasi cel-shaded AI Nano Banana
+     (pelapisan besi slate-biru, aksen karat tembaga, visor merah menyala).
+   - boss/boss_destroyer.png
+     Sprite Boss Akhir Destroyer Overlord (digenerate menggunakan AI Nano Banana).
+
+4. assets/images/bunkers/
+   - eco_bunker.png       : Pilar batu berlumut & kristal aqua Solarpunk
+                            (digenerate dengan AI Nano Banana & dipotong bersih
+                            dengan bayangan kontak agar menyatu dengan latar).
+   - destroyer_bunker.png : Pilar besi slate-tembaga & suar tungku bara
+                            (digenerate dengan AI Nano Banana & dipotong bersih
+                            dengan bayangan kontak agar menyatu dengan latar).
+
+5. assets/images/effects/
+   - fire.png                : Sprite kobaran api cel-shaded (AI Nano Banana).
+   - water_orb.png           : Sprite proyektil bola air berkilau (GDI+ cel-shaded).
+   - score_orb_destroyer.png : Sprite kristal poin emas Destroyer (GDI+ cel-shaded).
+   - score_orb_fire.png      : Sprite kristal embun poin Api (GDI+ cel-shaded).
+   - fx_rain_ring.png        : Efek aura lingkaran Jurus Hujan [2] (GDI+ cel-shaded).
+   - fx_roots_trap.png       : Efek lilitan akar Jurus Akar Pelilit [3] (GDI+ cel-shaded).
+   - fx_eco_shield.png       : Efek kubah Perisai Daun [5] Eco Bunker (GDI+ cel-shaded).
+   - fx_explosion.png        : Efek ledakan penyamar (GDI+ cel-shaded).
+   - fx_lightning.png        : Efek sambaran petir bercabang bercahaya (GDI+ cel-shaded).
+   - fx_cloud_shadow.png     : Efek bayangan awan kumulus bertepi lembut (GDI+).
+
+6. assets/images/ui/ & assets/images/ui/skills/
+   - menu_card_frame.png, hud_panel.png, wave_bar_frame.png,
+     skill_card_bg.png, skill_card_active.png : Bingkai kartu & panel UI Biopunk
+     Solarpunk beraksen daun & permata (dibuat khusus dengan GDI+ System.Drawing).
+   - skills/icon_{colony_sync,rain,roots,hydro_pulse,eco_barrier,spore_overdrive}.png :
+     6 medali simbol jurus cel-shaded buatan sendiri (GDI+ System.Drawing).
+   - hud/icon_{achievement,destroyer,fire,coin}.png :
+     4 simbol statistik HUD (ikon destroyer & api diturunkan langsung dari sprite
+     game asli; ikon piala & koin daun dibuat cel-shaded selaras palet Referensi).
+   - btn_play.png, btn_play_hover.png, btn_quit.png, btn_quit_hover.png,
+     input_username.png, input_username_focus.png,
+     icon_sound_on.png, icon_sound_muted.png :
+     Tombol Menu Utama 2x HD, kotak input Username berdaun, & ikon speaker 4x HD (GDI+).
+
+7. assets/images/environment/
+   - soil_plot_empty.png, soil_plot_occupied.png, soil_plot_warning.png :
+     Sprite petak tanah kotak besar cel-shaded bertepi rumput lembut (kosong,
+     lembap terisi, & retakan bara peringatan ledakan; digenerate dengan AI
+     Nano Banana & dipotong bersih ke PNG transparan).
+
+Seluruh aset visual digunakan khusus untuk keperluan akademik Tugas Masa Depan
+mata kuliah Desain dan Pemrograman Berorientasi Objek (DPBO) UPI 2026.
+====================================================================

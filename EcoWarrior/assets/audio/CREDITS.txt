@@ -1,0 +1,16 @@
+KREDIT ASET AUDIO - ECO WARRIOR (TMD DPBO 2026)
+===============================================
+Seluruh file audio .wav di folder ini berformat WAV PCM 16-bit 44.1 kHz
+(100% legal, bebas hak cipta / karya orisinal proyek Eco Warrior):
+
+1. bgm_solarpunk.wav     - Musik latar ambient bertema Solarpunk/Biopunk (karya sintetis orisinal, seamless loop 16 detik).
+2. sfx_water_shoot.wav   - Efek suara tembakan/semprotan air Eco Warrior (karya sintetis orisinal).
+3. sfx_fire_extinguish.wav - Efek suara desis uap saat titik api dipadamkan (karya sintetis orisinal).
+4. sfx_destroyer_hit.wav - Efek suara korsleting logam saat robot Destroyer dilumpuhkan (karya sintetis orisinal).
+5. sfx_orb_collect.wav   - Efek suara denting saat Eco Warrior memungut ScoreOrb (karya sintetis orisinal).
+6. sfx_thunder.wav       - Efek suara petir/gledeg pada cuaca mendung (karya sintetis orisinal).
+7. sfx_explosion.wav     - Efek suara ledakan robot penyamar di petak tanah tengah (karya sintetis orisinal).
+8. sfx_wrong_plant.wav   - Efek suara penalti saat salah menembak tumbuhan asli belum matang (karya sintetis orisinal).
+9. sfx_rain.wav          - Efek suara hujan deras saat Jurus Hujan Area [2] diaktifkan (karya sintetis orisinal).
+10. sfx_skill.wav        - Efek suara aktivasi jurus & panen tanaman matang (karya sintetis orisinal).
+11. sfx_victory.wav      - Fanfare kemenangan saat Boss Akhir berhasil dilumpuhkan (karya sintetis orisinal).
