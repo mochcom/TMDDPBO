@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : DatabaseConnection.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package model untuk membuka dan memverifikasi koneksi
  *              JDBC ke database MySQL Laragon menggunakan pola Connection Factory.
  ***************************************************/

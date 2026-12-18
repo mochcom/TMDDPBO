@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : MenuPresenter.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package presenter sebagai penengah antara MenuView dan
  *              AchievementRepository tanpa bergantung pada komponen GUI Swing.
  ***************************************************/
@@ -155,6 +160,7 @@ public class MenuPresenter implements MenuContract.Presenter {
     @Override
     public void onVolumeChanged(int volumePercent) {
         SoundManager sound = SoundManager.getInstance();
+        // Terapkan volume lalu sinkronkan ulang UI (menyesuaikan hasil clamping/auto-unmute)
         sound.setVolumePercent(volumePercent);
         view.updateAudioUI(sound.getVolumePercent(), sound.isMuted());
     }
@@ -175,6 +181,7 @@ public class MenuPresenter implements MenuContract.Presenter {
      */
     @Override
     public void onQuitClicked() {
+        // Hentikan BGM & lepas resource audio terlebih dahulu sebelum menutup jendela
         SoundManager.getInstance().shutdown();
         view.closeWindow();
     }
@@ -187,6 +194,7 @@ public class MenuPresenter implements MenuContract.Presenter {
      */
     @Override
     public void onRowSelected(String selectedUsername) {
+        // Hindari menimpa kotak input dengan nilai null atau string kosong
         if (selectedUsername != null && !selectedUsername.trim().isEmpty()) {
             view.setUsernameInput(selectedUsername);
         }

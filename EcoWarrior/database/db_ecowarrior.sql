@@ -1,7 +1,10 @@
+-- Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+-- Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+-- untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+-- dispesifikasikan. Aamiin.
+
 -- ============================================================================
 -- Filename   : db_ecowarrior.sql
--- Programmer : Moch Fadillah Pratama
--- Date       : 2026-12-17
 -- Deskripsi  : Skrip SQL untuk membuat database db_ecowarrior dan tabel
 --              tachievement sesuai spesifikasi TMD DPBO 2026 (Laragon MySQL).
 -- ============================================================================

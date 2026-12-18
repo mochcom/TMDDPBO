@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : SoundManager.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package util (Singleton) pengelola BGM & SFX berformat .wav
  *              menggunakan javax.sound.sampled.Clip dan FloatControl (MASTER_GAIN)
  *              dengan konversi desibel logaritmik dan auto-close anti resource leak.
@@ -37,9 +42,14 @@ public final class SoundManager {
      * Struktur internal penyimpan data audio PCM ter-cache untuk pemutaran SFX cepat.
      */
     private static final class CachedSound {
+        // Format audio PCM (sample rate, bit depth, channel, frame size)
         final AudioFormat format;
+        // Data byte PCM mentah agar SFX dapat diputar berulang tanpa membaca disk lagi
         final byte[] pcmBytes;
 
+        /**
+         * Menyimpan pasangan format dan data byte PCM hasil pembacaan file .wav.
+         */
         CachedSound(AudioFormat format, byte[] pcmBytes) {
             this.format = format;
             this.pcmBytes = pcmBytes;
@@ -119,6 +129,7 @@ public final class SoundManager {
             return;
         }
 
+        // Membuka stream file .wav dengan try-with-resources lalu memutarnya secara loop kontinu
         try (AudioInputStream ais = AudioSystem.getAudioInputStream(audioFile)) {
             bgmClip = AudioSystem.getClip();
             bgmClip.open(ais);
@@ -141,6 +152,7 @@ public final class SoundManager {
             return;
         }
 
+        // Membaca seluruh byte PCM ke RAM sekali saja agar pemutaran SFX selanjutnya instan
         try (AudioInputStream ais = AudioSystem.getAudioInputStream(audioFile)) {
             AudioFormat format = ais.getFormat();
             byte[] bytes = ais.readAllBytes();
@@ -173,6 +185,7 @@ public final class SoundManager {
 
         try {
             Clip clip = AudioSystem.getClip();
+            // Membungkus byte PCM di memori menjadi AudioInputStream dengan panjang frame yang tepat
             try (AudioInputStream ais = new AudioInputStream(
                     new ByteArrayInputStream(cached.pcmBytes),
                     cached.format,
@@ -204,6 +217,7 @@ public final class SoundManager {
      * @param percent nilai persentase volume (0 sampai 100)
      */
     public synchronized void setVolumePercent(int percent) {
+        // Membatasi (clamp) persentase ke rentang 0..100 dan otomatis unmute jika volume dinaikkan
         this.volumePercent = Math.max(0, Math.min(100, percent));
         if (this.volumePercent > 0 && this.muted) {
             this.muted = false;

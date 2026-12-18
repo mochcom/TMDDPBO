@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : SoilPlot.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package model merepresentasikan satu petak tanah kosong di zona
  *              tengah arena yang dapat ditempati oleh pasukan tanaman (EcoWarrior)
  *              maupun robot penyamar (Destroyer infiltrator).
@@ -38,6 +43,7 @@ public class SoilPlot extends GameEntity {
      */
     @Override
     public void update(double dt) {
+        // Kosongkan referensi penghuni otomatis jika entitas sudah gugur/dihapus
         if (occupant != null && !occupant.isActive()) {
             occupant = null;
         }
@@ -59,6 +65,7 @@ public class SoilPlot extends GameEntity {
      * @return true jika berhasil diklaim; false jika sudah terisi
      */
     public boolean claim(GameEntity entity) {
+        // Hanya izinkan klaim jika petak kosong dan entitas peminta masih valid & aktif
         if (isEmpty() && entity != null && entity.isActive()) {
             this.occupant = entity;
             return true;

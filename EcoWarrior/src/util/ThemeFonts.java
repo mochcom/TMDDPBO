@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : ThemeFonts.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package util penyedia font bertema Solarpunk Biopunk yang
  *              konsisten di seluruh Menu Utama dan Arena Permainan, dengan
  *              deteksi otomatis font sistem dan fallback portabel.
@@ -23,10 +28,12 @@ import java.util.Set;
  */
 public final class ThemeFonts {
 
+    // Nama keluarga font terpilih untuk tiap peran tipografi setelah deteksi sistem
     private static final String DISPLAY_FAMILY;
     private static final String UI_FAMILY;
     private static final String MONO_FAMILY;
 
+    // Blok inisialisasi statis: memeriksa font terpasang di OS sekali saja saat kelas dimuat
     static {
         Set<String> installed = new HashSet<>(
                 Arrays.asList(GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames())
@@ -47,6 +54,14 @@ public final class ThemeFonts {
         // Sengaja dikosongkan
     }
 
+    /**
+     * Memilih nama font pertama dari daftar kandidat yang tersedia pada sistem pengguna.
+     * Jika tidak ada satu pun yang terpasang, mengembalikan {@link Font#SANS_SERIF}.
+     *
+     * @param installed  himpunan nama font yang tersedia di OS
+     * @param candidates daftar nama font kandidat berurutan sesuai prioritas
+     * @return nama font terpilih yang aman digunakan
+     */
     private static String pickFirstAvailable(Set<String> installed, String... candidates) {
         for (String name : candidates) {
             if (installed.contains(name)) {

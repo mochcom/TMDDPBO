@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : GameContract.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package presenter berisi kontrak komunikasi dua arah (MVP)
  *              antara layar permainan GameView (Passive View) dan GamePresenter.
  ***************************************************/
@@ -99,7 +104,7 @@ public interface GameContract {
         void onSkillPressed(int slotNumber);
 
         /**
-         * Menerima masukan tombol demo F10 untuk langsung melompat ke Wave 4 (Boss Akhir)
+         * Menerima masukan tombol demo F10 untuk langsung melompat ke Wave 6 (Boss Akhir)
          * beserta koin & stok panen uji agar mudah didemonstrasikan saat presentasi.
          */
         void onDemoBossPressed();

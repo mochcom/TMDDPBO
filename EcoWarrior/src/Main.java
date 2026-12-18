@@ -7,8 +7,6 @@
 
 /***************************************************
  * Filename   : Main.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Titik masuk utama program (Composition Root) Eco Warrior.
  *              Merakit layer Model, Presenter, dan View (MVP) untuk Menu Utama
  *              serta langsung memulai Arena Permainan saat tombol Play diklik.

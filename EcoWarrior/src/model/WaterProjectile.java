@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : WaterProjectile.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package model merepresentasikan proyektil semprotan/bom air
  *              yang ditembakkan Eco Warrior terdekat mengejar target terkunci.
  ***************************************************/
@@ -9,8 +14,8 @@
 package model;
 
 /**
- * Proyektil air yang meluncur mengejar (homing) target Destroyer atau FireEntity
- * setelah pemain mengetikkan kata target dengan benar.
+ * Proyektil air yang meluncur mengejar (homing) target Destroyer, FireEntity,
+ * BossDestroyer, maupun EcoWarrior setelah pemain mengetikkan kata target dengan benar.
  */
 public class WaterProjectile extends GameEntity {
 
@@ -26,7 +31,7 @@ public class WaterProjectile extends GameEntity {
      *
      * @param startX koordinat X awal (posisi Eco Warrior penembak)
      * @param startY koordinat Y awal
-     * @param target entitas target (Destroyer / FireEntity) yang dibidik
+     * @param target entitas target (Destroyer, FireEntity, BossDestroyer, atau EcoWarrior) yang dibidik
      * @param speed  kecepatan proyektil air dalam piksel per detik
      */
     public WaterProjectile(double startX, double startY, Targetable target, double speed) {
@@ -53,6 +58,7 @@ public class WaterProjectile extends GameEntity {
             return;
         }
 
+        // Hitung vektor arah, jarak Euclidean (Math.hypot), dan panjang langkah frame ini
         double dx = target.getX() - x;
         double dy = target.getY() - y;
         double dist = Math.hypot(dx, dy);
@@ -65,6 +71,7 @@ public class WaterProjectile extends GameEntity {
             this.hitTarget = true;
             this.active = false;
         } else {
+            // Normalisasi vektor arah (dx/dist, dy/dist) lalu maju sebesar step
             this.x += (dx / dist) * step;
             this.y += (dy / dist) * step;
         }

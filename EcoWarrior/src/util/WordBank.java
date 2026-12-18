@@ -1,10 +1,15 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : WordBank.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package util penyedia bank kata target tanpa spasi untuk
  *              mekanik ketikan A-Z dengan eskalasi panjang kata per gelombang
- *              (Wave 1: 1 huruf -> Wave 2: 3-4 huruf -> Wave 3+: 5-8 huruf).
+ *              (Wave 1: 1-3 huruf -> Wave 2: 4-7 huruf -> Wave 3: 5-7 huruf -> Wave 4+: 7-11 huruf).
  ***************************************************/
 
 package util;
@@ -33,14 +38,14 @@ public final class WordBank {
             "eko", "bio", "rim", "pak", "ban", "cat", "rel", "zat"
     };
 
-    // Wave 2: kata pendek 4 huruf
+    // Wave 2: kata pendek (4-7 huruf, mayoritas 4-5 huruf)
     private static final String[] WAVE2_SHORT = {
             "bara", "asap", "besi", "kayu", "daun", "akar", "baja", "paku",
             "awan", "arus", "bumi", "flora", "bibit", "duri", "kota", "liar",
             "maju", "nyala", "padu", "ranting", "sejuk", "tunas", "uapan", "zona"
     };
 
-    // Wave 3: kata menengah 5-6 huruf (termasuk contoh "kapan" dari konsep.md)
+    // Wave 3: kata menengah (5-7 huruf)
     private static final String[] WAVE3_MEDIUM = {
             "kapan", "hutan", "robot", "padam", "siram", "hijau", "badai", "petir",
             "embun", "logam", "bakar", "tanah", "mesin", "segar", "hujan", "pohon",
@@ -48,7 +53,7 @@ public final class WordBank {
             "solarp", "biopunk", "karat", "asapan", "rantai", "benih", "lestari"
     };
 
-    // Wave 4+ & persiapan Boss: kata panjang 6-9 huruf
+    // Wave 4-5 & Wave 6 (Boss Akhir): kata panjang (7-11 huruf)
     private static final String[] WAVE4_LONG = {
             "penyamar", "ledakan", "ekosistem", "pelindung", "matahari", "oksigen",
             "pertahanan", "korsleting", "baterai", "dinamo", "tumbuhan", "penghijau",
@@ -56,6 +61,7 @@ public final class WordBank {
             "teknologi", "harmoni", "konservasi", "perisai", "pengendali", "reboisasi"
     };
 
+    // Generator angka acak bersama untuk pemilihan kata secara random
     private static final Random RANDOM = new Random();
 
     /**
@@ -94,12 +100,15 @@ public final class WordBank {
                 secondaryPool = WAVE1_SINGLE;
             }
         } else if (waveNumber == 2) {
+            // Wave 2: utamakan kata pendek, cadangan kata 3 huruf
             primaryPool = WAVE2_SHORT;
             secondaryPool = WAVE1_TINY;
         } else if (waveNumber == 3) {
+            // Wave 3: utamakan kata menengah, cadangan kata pendek
             primaryPool = WAVE3_MEDIUM;
             secondaryPool = WAVE2_SHORT;
         } else {
+            // Wave 4, 5, dan 6 (Boss Akhir): utamakan kata panjang, cadangan kata menengah
             primaryPool = WAVE4_LONG;
             secondaryPool = WAVE3_MEDIUM;
         }
@@ -126,6 +135,7 @@ public final class WordBank {
             return chosen;
         }
 
+        // 4. Fallback terakhir jika seluruh kata di atas sedang aktif bersamaan
         return WAVE1_SINGLE[RANDOM.nextInt(WAVE1_SINGLE.length)];
     }
 
@@ -146,7 +156,13 @@ public final class WordBank {
     }
 
     /**
-     * Mengambil satu kata acak dari pool tertentu sesuai syarat keunikan.
+     * Menyaring pool kata berdasarkan syarat keunikan lalu memilih satu kandidat secara acak.
+     *
+     * @param pool               daftar kata sumber untuk level tertentu
+     * @param activeWords        himpunan kata yang sedang aktif di arena
+     * @param activeInitialChars himpunan huruf awal yang sedang aktif di arena
+     * @param requireUniqueFirst true jika huruf awal kata tidak boleh sama dengan target aktif lain
+     * @return satu kata kandidat terpilih secara acak, atau null jika tidak ada yang memenuhi syarat
      */
     private static String pickFromPool(
             String[] pool,

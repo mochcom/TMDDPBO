@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : AchievementRepository.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package model (Repository/DAO) untuk seluruh operasi SQL
  *              terhadap tabel tachievement di database MySQL Laragon.
  ***************************************************/
@@ -33,10 +38,12 @@ public class AchievementRepository {
         List<AchievementModel> results = new ArrayList<>();
 
         // Menyebutkan nama kolom secara eksplisit (lebih aman dibanding SELECT *)
+        // dan mengurutkan skor tertinggi di atas (DESC), seri diurutkan berdasarkan abjad (ASC)
         String sql = "SELECT username, destroyer, fire, achievement "
                    + "FROM tachievement "
                    + "ORDER BY achievement DESC, username ASC";
 
+        // try-with-resources otomatis menutup ResultSet, PreparedStatement, dan Connection
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -66,6 +73,7 @@ public class AchievementRepository {
      * @throws SQLException jika terjadi kegagalan akses database
      */
     public AchievementModel findByUsername(String username) throws SQLException {
+        // Query pencarian satu baris berdasarkan primary key username
         String sql = "SELECT username, destroyer, fire, achievement "
                    + "FROM tachievement "
                    + "WHERE username = ?";
@@ -76,6 +84,7 @@ public class AchievementRepository {
             // Mengisi parameter '?' dengan aman lewat PreparedStatement
             ps.setString(1, username);
 
+            // Kembalikan objek model jika baris pemain ditemukan
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return new AchievementModel(
@@ -100,13 +109,16 @@ public class AchievementRepository {
      * @throws SQLException jika terjadi kegagalan akses database
      */
     public boolean existsByUsername(String username) throws SQLException {
+        // SELECT 1 dengan LIMIT 1 lebih ringan karena tidak perlu mengambil seluruh kolom data
         String sql = "SELECT 1 FROM tachievement WHERE username = ? LIMIT 1";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
+            // Ikat parameter username ke placeholder pertama
             ps.setString(1, username);
 
+            // rs.next() bernilai true jika minimal satu baris cocok ditemukan
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
             }
@@ -122,12 +134,14 @@ public class AchievementRepository {
      * @throws SQLException jika proses INSERT gagal
      */
     public void insertNewPlayer(String username) throws SQLException {
+        // Inisialisasi baris pemain baru dengan seluruh kolom statistik bernilai 0
         String sql = "INSERT INTO tachievement (username, destroyer, fire, achievement) "
                    + "VALUES (?, 0, 0, 0)";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
+            // Ikat parameter username lalu jalankan perintah DML INSERT
             ps.setString(1, username);
             ps.executeUpdate();
         }
@@ -149,6 +163,7 @@ public class AchievementRepository {
             int addedFire,
             int addedAchievement
     ) throws SQLException {
+        // Penambahan dilakukan langsung di sisi SQL (kolom = kolom + ?) agar aman dari race condition
         String sql = "UPDATE tachievement "
                    + "SET destroyer = destroyer + ?, "
                    + "    fire = fire + ?, "
@@ -158,6 +173,7 @@ public class AchievementRepository {
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
+            // Urutan indeks parameter sesuai posisi tanda '?' pada query UPDATE di atas
             ps.setInt(1, addedDestroyer);
             ps.setInt(2, addedFire);
             ps.setInt(3, addedAchievement);

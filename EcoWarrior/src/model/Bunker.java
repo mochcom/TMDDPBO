@@ -1,9 +1,14 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : Bunker.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package model merepresentasikan Bunker Eco Warrior (kanan bawah)
- *              dan Bunker Destroyer (kiri bawah) beserta HP dan timer auto-spawn.
+ *              dan Bunker Destroyer (kiri atas) beserta HP dan timer auto-spawn.
  ***************************************************/
 
 package model;
@@ -18,7 +23,9 @@ public class Bunker extends GameEntity {
      * Pihak pemilik bunker (kubu Eco Warrior atau kubu Destroyer).
      */
     public enum Side {
+        // Bunker milik pemain (Eco Warrior) di sudut kanan bawah arena
         ECO_WARRIOR,
+        // Bunker milik musuh (Destroyer) di sudut kiri atas arena
         DESTROYER
     }
 
@@ -86,9 +93,11 @@ public class Bunker extends GameEntity {
      * @param amount besar damage yang diterima
      */
     public void takeDamage(int amount) {
+        // Abaikan nilai damage nol atau negatif
         if (amount <= 0) {
             return;
         }
+        // Kurangi HP dan tahan di batas minimum 0
         this.hp = Math.max(0, this.hp - amount);
     }
 
@@ -99,9 +108,11 @@ public class Bunker extends GameEntity {
      * @param amount besar pemulihan HP
      */
     public void heal(int amount) {
+        // Abaikan nilai pemulihan nol atau negatif
         if (amount <= 0) {
             return;
         }
+        // Tambah HP dan tahan di batas maksimum maxHp
         this.hp = Math.min(this.maxHp, this.hp + amount);
     }
 
@@ -142,7 +153,7 @@ public class Bunker extends GameEntity {
     }
 
     /**
-     * Mengubah jeda waktu auto-spawn (berguna untuk akselerasi gelombang di Fase 4).
+     * Mengubah jeda waktu auto-spawn (digunakan untuk mempercepat laju spawn seiring naiknya gelombang).
      *
      * @param spawnCooldown jeda baru dalam detik
      */

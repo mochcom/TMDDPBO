@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : FireEntity.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package model merepresentasikan titik api (Fire) yang dihasilkan
  *              Destroyer saat membakar lahan. Dipetakan langsung ke kolom 'fire'
  *              pada tabel tachievement di database MySQL.
@@ -37,6 +42,7 @@ public class FireEntity extends GameEntity implements Targetable {
         super(x, y, 17.0);
         this.targetWord = targetWord;
         this.targetedByWater = false;
+        // Acak fase awal (0..2*PI) agar kedipan beberapa titik api tidak seragam
         this.flickerPhase = Math.random() * Math.PI * 2.0;
     }
 
@@ -50,6 +56,7 @@ public class FireEntity extends GameEntity implements Targetable {
         if (!active) {
             return;
         }
+        // Majukan fase kedipan (8,5 rad/detik) untuk animasi lidah api yang dinamis
         flickerPhase += dt * 8.5;
     }
 

@@ -1,7 +1,12 @@
+/*
+ * Saya Moch Fadillah Pratama sebagai manusia yang berTuhan, saya mengerjakan evaluasi
+ * Tugas Masa Depan dalam mata kuliah Desain dan Pemrograman Berorientasi Objek
+ * untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah
+ * dispesifikasikan. Aamiin.
+ */
+
 /***************************************************
  * Filename   : Targetable.java
- * Programmer : Moch Fadillah Pratama
- * Date       : 2026-12-17
  * Deskripsi  : Package model (Interface) kontrak bagi seluruh entitas yang
  *              dapat dibidik lewat ketikan keyboard dan ditembak proyektil air.
  ***************************************************/
@@ -10,8 +15,8 @@ package model;
 
 /**
  * Kontrak perilaku untuk entitas yang menampilkan kata target di atas kepalanya
- * dan dapat dikunci oleh ketikan huruf A-Z (Destroyer, FireEntity, dan ke depannya
- * Boss Akhir serta unit penyamar pada Fase 4).
+ * dan dapat dikunci oleh ketikan huruf A-Z (Destroyer reguler maupun penyamar,
+ * FireEntity, BossDestroyer, serta EcoWarrior yang siap dipanen).
  */
 public interface Targetable {
 
@@ -80,8 +85,8 @@ public interface Targetable {
     double getRadius();
 
     /**
-     * Mengembalikan pengenal tipe target (misalnya "DESTROYER" atau "FIRE")
-     * untuk penentuan penambahan skor dan pemetaan kolom database.
+     * Mengembalikan pengenal tipe target (misalnya "DESTROYER", "FIRE", "BOSS",
+     * atau "ECO_WARRIOR") untuk penentuan penambahan skor dan pemetaan kolom database.
      *
      * @return tipe target berupa String konstanta
      */
